@@ -7,6 +7,7 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import { uploadCsv } from "./controllers/campaignController.js";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
 const uploadLimiter = rateLimit({ windowMs: 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
